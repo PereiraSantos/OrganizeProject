@@ -6,13 +6,25 @@
     right: 0;
 }
 
+.top-toolbar {
+    height: 56px;
+    background-color: transparent;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
 .main-content {
     padding: 20px;
 }
 
 mat-sidenav {
     width: 250px;
-    margin-left: 5px;
+    max-width: 80vw;
+}
+
+.sidenav-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .item:hover {

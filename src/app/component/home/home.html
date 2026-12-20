@@ -1,12 +1,24 @@
 <mat-sidenav-container class="app-container">
-    <mat-sidenav #sidenav mode="side" opened>
-        <mat-toolbar color="primary">Home</mat-toolbar>
+    <mat-sidenav #sidenav [mode]="sidenavMode()" [opened]="isSidenavOpen()" (openedChange)="onOpenedChange($event)">
+        <mat-toolbar color="primary" class="sidenav-header">
+            <span>Home</span>
+            <button
+                mat-icon-button
+                type="button"
+                (click)="toggleSidenav()"
+                aria-label="Fechar menu lateral"
+                title="Fechar menu lateral"
+            >
+                <mat-icon>chevron_left</mat-icon>
+            </button>
+        </mat-toolbar>
         <mat-nav-list>
-
-            <a class="item" mat-list-item routerLinkActive="active-link" routerLink="/category">
+            <a class="item" mat-list-item routerLinkActive="active-link" routerLink="/category"
+                (click)="onNavItemClick()">
                 <span matListItemTitle>Categorias</span>
             </a>
-            <a class="item" mat-list-item routerLinkActive="active-link" routerLink="/dashboard">
+            <a class="item" mat-list-item routerLinkActive="active-link" routerLink="/dashboard"
+                (click)="onNavItemClick()">
                 <span matListItemTitle>Projetos</span>
             </a>
             <a class="exit" mat-list-item (click)="handleClick()">
@@ -16,6 +28,15 @@
     </mat-sidenav>
 
     <mat-sidenav-content>
+        <mat-toolbar class="top-toolbar">
+            @if (!isSidenavOpen()) {
+            <button mat-icon-button type="button" (click)="toggleSidenav()"
+                aria-label="Expandir menu lateral"
+                title="Expandir menu lateral">
+                <mat-icon>menu</mat-icon>
+            </button>
+            }
+        </mat-toolbar>
         <div class="main-content">
             <router-outlet></router-outlet>
         </div>
