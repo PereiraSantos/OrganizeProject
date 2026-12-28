@@ -1,45 +1,52 @@
-<div class="card">
+<div class="category-header">
+    <h2 class="category-title">Categorias</h2>
+    <p class="category-subtitle">Crie categorias com cores para organizar suas tarefas.</p>
+</div>
+
+<div class="category-form-card">
     <div class="card-input">
         <form [formGroup]="form">
-            <div class="input-group">
-                <label for="nameProject">Título</label>
-                <input type="text" name="nameProject" formControlName="title">
+            <div class="form-field">
+                <label class="form-label" for="category-title">Título</label>
+                <input id="category-title" class="form-input" type="text" name="nameProject"
+                    placeholder="Ex.: Programação" formControlName="title">
             </div>
 
             @if (form.get('title')?.invalid && form.get('title')?.touched) {
-            <div class="required-value">Título é obrigatório.</div>
+            <div class="form-error">Título é obrigatório.</div>
             }
 
-            <div class="container-modal">
-                <button (click)="salvar()" class="button-add">Criar</button>
+            <div class="category-submit">
+                <button type="button" (click)="salvar()" class="btn-primary submit-btn">Criar</button>
             </div>
         </form>
     </div>
 
     <div class="card-cor">
-        <div>Cor</div>
+        <span class="form-label color-label">Cor</span>
         <div class="row-colors">
             @for (cor of colors(); track cor.id) {
-            <div class="small-card" [ngStyle]="getStyle(cor)" (click)="selectColor(cor)">
+            <button type="button" class="small-card" [class.selected]="cor.selected" [ngStyle]="getStyle(cor)"
+                (click)="selectColor(cor)" [attr.aria-label]="'Selecionar cor ' + cor.cor"
+                [attr.aria-pressed]="cor.selected">
                 @if (cor.selected) {
-                <span class="check">✓</span>
+                <span class="check" aria-hidden="true">✓</span>
                 }
-            </div>
+            </button>
             }
         </div>
     </div>
 </div>
 
-<div class="item">
+<div class="category-list-card">
     @for (item of categorys(); track item.id) {
     <div class="color-category">
-        <div class="card-category" [ngStyle]="getStyleColor(item)"></div>
-        <h2 class="nome">{{ item.name }}</h2>
+        <span class="card-category" [ngStyle]="getStyleColor(item)"></span>
+        <span class="nome">{{ item.name }}</span>
     </div>
-
     } @empty {
-    <div class="container-center">
-        <p>Nenhum cor</p>
+    <div class="empty-state">
+        <p>Nenhuma categoria cadastrada</p>
     </div>
     }
 </div>

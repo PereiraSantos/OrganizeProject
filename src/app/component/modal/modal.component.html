@@ -1,8 +1,12 @@
 <div class="modal-overlay" [class.show]="exibir" (click)="cliqueNoFundo($event)">
-    <div class="modal-content">
+    <div class="modal-content" role="dialog" aria-modal="true" [attr.aria-label]="titulo">
         <div class="modal-header">
-            <h3>{{ titulo }}</h3>
-            <button class="btn-fechar" (click)="fechar()">&times;</button>
+            <h3 class="modal-title">{{ titulo }}</h3>
+            <button type="button" class="btn-fechar" (click)="fechar()" aria-label="Fechar" title="Fechar">
+                <svg class="close-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
         </div>
 
         <div class="modal-body">

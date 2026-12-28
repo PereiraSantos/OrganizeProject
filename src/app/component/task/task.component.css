@@ -1,211 +1,473 @@
-.botao-add {
-    padding: 10px 20px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background 0.3s;
-}
-
-.botao-delete {
-    padding: 10px 20px;
-    background-color: white;
-    color: red;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background 0.3s;
-    border: 1px solid red;
-    border-radius: 6px;
-    margin-left: 20px;
-    margin-top: 20px;
-}
-
-.container-modal {
+/* Cabeçalho unificado da visão de Tarefas */
+.tasks-header {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--slate-200);
 }
 
-textarea {
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.input-group input,
-textarea:focus {
-    border-color: #3c83f6;
-}
-
-.input-group {
-    margin-bottom: 1rem;
-    text-align: left;
-}
-
-.input-group label {
-    display: block;
-    margin-bottom: 5px;
-    color: #666;
-    font-size: 0.9rem;
-}
-
-.input-group input,
-textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    box-sizing: border-box;
-    outline: none;
-    transition: border-color 0.3s;
-}
-
-.input-group input,
-textarea:focus {
-    border-color: #3c83f6;
-}
-
-.login-button {
-    width: 100%;
-    padding: 12px;
-    background: #3c83f6;
-    border: none;
-    border-radius: 8px;
-    color: white;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.3s;
-    margin-top: 1rem;
-    margin-left: 10px;
-}
-
-.cancel-button {
-    width: 100%;
-    padding: 12px;
-    background: white;
-    border: 1px solid gray;
-    border-radius: 8px;
-    color: grey;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.3s;
-    margin-top: 1rem;
-    margin-right: 10px;
-}
-
-.container {
-    display: flex;
-    gap: 10px;
-    padding: 5px;
-    justify-content: space-between;
-}
-
-.card {
-    background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    padding: 10px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    margin-bottom: 10px;
-}
-
-.container-card {
-    flex: 1;
-}
-
-p {
-    border: 0.6px solid #3498db;
-    border-radius: 15px;
-    padding: 2px;
-    padding-left: 10px;
-    padding-right: 10px;
-    width: fit-content;
-    font-family: sans-serif;
-    background-color: white;
-}
-
-.status-container {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin-bottom: 20px;
-}
-
-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-    color: #333;
-}
-
-.combo-status {
-    width: 250px;
-    padding: 10px 15px;
-    border: 2px solid #ddd;
-    border-radius: 8px;
-    background-color: #fff;
-    font-size: 16px;
-    color: #444;
-    cursor: pointer;
-    outline: none;
-    transition: border-color 0.3s, box-shadow 0.3s;
-    appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-    background-size: 18px;
-}
-
-
-.combo-status:focus {
-    border-color: #007bff;
-    box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
-}
-
-option {
-    padding: 10px;
-}
-
-.container-combo {
-    width: 100%;
+.tasks-header-info {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-bottom: 15px;
 }
 
-select {
-    padding: 8px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-    font-size: 14px;
-    background-color: white;
-    color: gray;
+.back-btn {
+    align-self: flex-start;
+    margin-left: -10px;
 }
 
-.nome {
+.icon-sm {
+    width: 16px;
+    height: 16px;
+}
+
+.icon-xs {
+    width: 14px;
+    height: 14px;
+}
+
+.tasks-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--slate-900);
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+}
+
+.add-task-btn {
+    width: 100%;
+}
+
+/* Dica de scroll horizontal no mobile */
+.mobile-kanban-hint {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--slate-500);
+    margin-bottom: 12px;
+    padding: 0 2px;
+}
+
+.mobile-kanban-hint-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+    color: var(--slate-600);
+}
+
+/* Quadro Kanban: carrossel com scroll-snap no mobile */
+.kanban-board {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 0 16px 16px;
+    margin: 0 -16px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+.kanban-board::-webkit-scrollbar {
+    height: 6px;
+}
+
+.kanban-board::-webkit-scrollbar-track {
+    background: var(--slate-100);
+    border-radius: 9999px;
+}
+
+.kanban-board::-webkit-scrollbar-thumb {
+    background: var(--slate-300);
+    border-radius: 9999px;
+}
+
+.kanban-column {
+    flex: 0 0 86%;
+    min-width: 86%;
+    scroll-snap-align: center;
+    background-color: rgba(241, 245, 249, 0.8);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.kanban-column--todo {
+    border-color: var(--slate-400);
+}
+
+.kanban-column--progress {
+    border-color: var(--brand-500);
+}
+
+.kanban-column--done {
+    border-color: var(--emerald-500);
+}
+
+.kanban-column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 4px;
+}
+
+.kanban-column-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+}
+
+.status-dot--todo {
+    background-color: var(--slate-500);
+}
+
+.status-dot--progress {
+    background-color: var(--brand-500);
+}
+
+.status-dot--done {
+    background-color: var(--emerald-500);
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-badge--todo {
+    background-color: rgba(226, 232, 240, 0.8);
+    color: var(--slate-700);
+}
+
+.status-badge--progress {
+    background-color: var(--brand-100);
+    color: var(--brand-700);
+}
+
+.status-badge--done {
+    background-color: var(--emerald-100);
+    color: var(--emerald-700);
+}
+
+.kanban-column-count {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--slate-500);
+    font-variant-numeric: tabular-nums;
+}
+
+.kanban-column-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Cards de tarefa */
+.task-card {
+    text-align: left;
+    width: 100%;
+    background-color: var(--surface);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.task-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--slate-300);
+}
+
+.task-card:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+.task-card-title {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--slate-900);
+    line-height: 1.4;
+    overflow-wrap: break-word;
+    transition: color 0.15s ease;
+}
+
+.task-card:hover .task-card-title {
+    color: var(--brand-700);
+}
+
+.task-card-description {
+    margin: 6px 0 0;
+    font-size: 0.75rem;
+    color: var(--slate-600);
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+.task-card-footer {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.task-card-footer--between {
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.task-edit-btn {
+    padding: 4px 10px;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--slate-700);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.task-edit-btn:hover {
+    background-color: var(--brand-50);
+    border-color: var(--brand-500);
+    color: var(--brand-700);
+}
+
+.task-files-list {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.task-file-btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-sm);
+    background-color: var(--slate-50);
+    color: var(--brand-700);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.task-file-btn:hover {
+    background-color: var(--brand-50);
+    border-color: var(--brand-100);
+}
+
+.task-file-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.task-category-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    background-color: var(--slate-100);
+    color: var(--slate-600);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+@media (min-width: 640px) {
+    .tasks-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .tasks-title {
+        font-size: 1.5rem;
+    }
+
+    .add-task-btn {
+        width: auto;
+    }
+}
+
+@media (min-width: 768px) {
+    .mobile-kanban-hint {
+        display: none;
+    }
+
+    .kanban-board {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        align-items: start;
+        overflow-x: visible;
+        margin: 0;
+        padding: 0;
+    }
+
+    .kanban-column {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* Upload e listagem de arquivos no modal de Nova Tarefa */
+.file-input {
+    padding: 8px 10px;
+    cursor: pointer;
+}
+
+.selected-files-list {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 160px;
+    overflow-y: auto;
+}
+
+.selected-file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background-color: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+}
+
+.selected-file-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.selected-file-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.selected-file-name {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--slate-900);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.selected-file-type {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    background-color: var(--brand-50);
+    color: var(--brand-700);
+    border: 1px solid var(--brand-100);
+}
+
+.selected-file-size {
+    font-size: 0.75rem;
+    color: var(--slate-500);
+}
+
+.remove-file-btn {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--slate-400);
+    font-size: 1.125rem;
     line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-h3 {
-    font-size: 1rem;
-    color: grey;
-    line-height: 1;
+.remove-file-btn:hover {
+    background-color: var(--danger-50);
+    color: var(--danger-600);
 }
 
-h4 {
-    font-size: 0.9rem;
-    color: rgb(185, 184, 184);
-    line-height: 1;
+.file-edit-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
 }
 
-.required-value {
-    color: #d32f2f;
+.replace-file-label {
+    padding: 4px 8px;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--brand-700);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.container-button {
-    margin-top: 10px;
+.replace-file-label:hover {
+    background-color: var(--brand-50);
+    border-color: var(--brand-500);
+}
 
+.sr-only-input {
+    display: none;
+}
+
+.replacement-badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--emerald-700);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }

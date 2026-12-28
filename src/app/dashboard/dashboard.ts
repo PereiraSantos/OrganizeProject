@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ModalComponent } from '../component/modal/modal.component';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Project } from './project';
 import { Task } from '../component/task/task.component';
 import { ProjectService } from '../services/project.service';
 import { ToastService } from '../services/toast.service';
+import { DashboardNavigationService } from '../services/dashboard-navigation.service';
 
 
 @Component({
@@ -19,10 +21,29 @@ import { ToastService } from '../services/toast.service';
 export class Dashboard implements OnInit {
 
     private toastService = inject(ToastService);
+    private dashboardNavigation = inject(DashboardNavigationService);
 
-    constructor(private projectService: ProjectService, public fb: FormBuilder) { }
+    private readonly _isShowTask = signal(false);
 
-    isShowTask: boolean = false;
+    get isShowTask(): boolean {
+        return this._isShowTask();
+    }
+
+    set isShowTask(value: boolean) {
+        this._isShowTask.set(value);
+    }
+
+    constructor(private projectService: ProjectService, public fb: FormBuilder) {
+        this.dashboardNavigation.showProjects$
+            .pipe(takeUntilDestroyed())
+            .subscribe(() => {
+                if (this.isShowTask) {
+                    this.project = undefined;
+                    this.isShowTask = false;
+                }
+            });
+    }
+
     project?: Project;
     form!: FormGroup;
 

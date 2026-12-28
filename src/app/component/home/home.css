@@ -1,43 +1,113 @@
 .app-container {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-}
-
-.top-toolbar {
-    height: 56px;
-    background-color: transparent;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.main-content {
-    padding: 20px;
+    inset: 0;
+    background-color: var(--slate-50);
 }
 
 mat-sidenav {
     width: 250px;
     max-width: 80vw;
+    background-color: var(--surface);
+    border-right: 1px solid var(--slate-200);
 }
 
 .sidenav-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    height: 56px;
+    padding: 0 12px 0 16px;
+    background-color: var(--surface);
+    color: var(--slate-900);
+    border-bottom: 1px solid var(--slate-200);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+mat-nav-list {
+    padding: 8px;
+}
+
+mat-sidenav-content {
+    background-color: var(--slate-50);
+}
+
+.top-toolbar {
+    height: 56px;
+    padding: 0 16px;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--slate-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.top-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu-toggle-btn {
+    color: var(--slate-600);
+    margin-left: -8px;
+}
+
+.app-brand {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--slate-900);
+    letter-spacing: -0.01em;
+}
+
+.main-content {
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.item,
+.exit {
+    border-radius: var(--radius-md);
+    margin-bottom: 4px;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .item:hover {
-    background-color: rgb(255, 254, 254);
-    border-radius: 5px;
+    background-color: var(--slate-100);
 }
 
 .exit:hover {
-    background-color: rgb(248, 168, 168);
-    border-radius: 5px;
+    background-color: var(--danger-50);
+}
+
+.exit:hover [matListItemTitle] {
+    color: var(--danger-600);
 }
 
 a.mat-mdc-list-item.active-link {
-    background-color: rgb(207, 206, 206);
-    border-radius: 5px;
+    background-color: var(--brand-50);
+    border-radius: var(--radius-md);
+}
+
+a.mat-mdc-list-item.active-link [matListItemTitle] {
+    color: var(--brand-700);
+    font-weight: 600;
+}
+
+@media (min-width: 640px) {
+    .top-toolbar {
+        padding: 0 24px;
+    }
+
+    .main-content {
+        padding: 24px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-content {
+        padding: 32px;
+    }
 }

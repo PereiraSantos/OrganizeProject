@@ -6,6 +6,7 @@ import { vi } from 'vitest';
 
 import { Home } from './home';
 import { SessionService } from '../../services/session.service';
+import { DashboardNavigationService } from '../../services/dashboard-navigation.service';
 
 describe('Home (menu lateral)', () => {
     let breakpoint$: BehaviorSubject<BreakpointState>;
@@ -122,5 +123,19 @@ describe('Home (menu lateral)', () => {
 
         expect(sessionMock.clear).toHaveBeenCalled();
         expect(navigateSpy).toHaveBeenCalledWith(['login']);
+    });
+
+    it('deve notificar retorno para projetos ao clicar em Projetos no menu lateral', async () => {
+        const { component } = await setup(true);
+        const dashboardNav = TestBed.inject(DashboardNavigationService);
+        const spy = vi.spyOn(dashboardNav, 'notifyShowProjects');
+
+        component.toggleSidenav();
+        expect(component.isSidenavOpen()).toBe(true);
+
+        component.onProjectsNavClick();
+
+        expect(spy).toHaveBeenCalled();
+        expect(component.isSidenavOpen()).toBe(false);
     });
 });

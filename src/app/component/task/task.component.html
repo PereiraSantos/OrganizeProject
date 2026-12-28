@@ -1,108 +1,354 @@
-<div class="container-button">
-    <button (click)="modal.abrir()" class="botao-add">+ Tarefa</button>
+<div class="tasks-header">
+    <div class="tasks-header-info">
+        <button type="button" class="btn-ghost back-btn" (click)="back.emit()">
+            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            Projetos
+        </button>
+        <h2 class="tasks-title">Tarefas: {{ project?.name || '' }}</h2>
+    </div>
+
+    <button type="button" (click)="modal.abrir()" class="btn-primary add-task-btn">
+        + Tarefa
+    </button>
 </div>
 
-<div class="container">
-    <div class="container-card">
-        <p>A fazer</p>
-        @for (item of jobs(); track item.id) {
-        @if (item.status === start) {
-        <div class="card" (click)="open(modalStatus, item)" [ngStyle]="getStyle(item.idCategory)">
-            <h2 class="nome">Título: {{ item.name }}</h2>
-            <h3>Descrição: {{ item.description }}</h3>
-            <h4>Categoria: {{ getCategoryName(item.idCategory) }} </h4>
+<div class="mobile-kanban-hint" aria-hidden="true">
+    <span>Deslize para o lado para ver as colunas</span>
+    <span class="mobile-kanban-hint-count">
+        3 colunas
+        <svg class="icon-xs" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </span>
+</div>
+
+<div class="kanban-board">
+    <section class="kanban-column kanban-column--todo" aria-label="A fazer">
+        <div class="kanban-column-header">
+            <div class="kanban-column-title">
+                <span class="status-dot status-dot--todo"></span>
+                <span class="status-badge status-badge--todo">A fazer</span>
+            </div>
+            <span class="kanban-column-count">{{ getStart().length }}</span>
         </div>
-        }
-        }
-    </div>
-    <div class="container-card">
-        <p>Em Progresso</p>
-        @for (item of jobs(); track item.id) {
-        @if (item.status === make) {
-        <div class="card" (click)="open(modalStatus, item)" [ngStyle]="getStyle(item.idCategory)">
-            <h2 class="nome">Título: {{ item.name }}</h2>
-            <h3>Descrição: {{ item.description }}</h3>
-            <h4>Categoria: {{ getCategoryName(item.idCategory) }} </h4>
+
+        <div class="kanban-column-list">
+            @for (item of getStart(); track item.id) {
+            <div role="button" tabindex="0" class="task-card task-card--todo" (click)="open(modalStatus, item)"
+                (keydown.enter)="open(modalStatus, item)">
+                <h3 class="task-card-title">{{ item.name }}</h3>
+                <p class="task-card-description">{{ item.description }}</p>
+                @if (getTaskFiles(item.id).length > 0) {
+                <ul class="task-files-list" aria-label="Arquivos da tarefa">
+                    @for (arquivo of getTaskFiles(item.id); track arquivo.id) {
+                    <li>
+                        <button type="button" class="task-file-btn" (click)="downloadFile($event, arquivo)"
+                            [title]="'Baixar ' + arquivo.name">
+                            <svg class="icon-xs" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"></path>
+                            </svg>
+                            <span class="task-file-name">{{ arquivo.name }}</span>
+                        </button>
+                    </li>
+                    }
+                </ul>
+                }
+                <div class="task-card-footer task-card-footer--between">
+                    @if (getCategoryName(item.idCategory)) {
+                    <span class="task-category-badge">{{ getCategoryName(item.idCategory) }}</span>
+                    } @else {
+                    <span></span>
+                    }
+                    <button type="button" class="task-edit-btn" (click)="openEdit($event, modalEdit, item)">
+                        Editar
+                    </button>
+                </div>
+            </div>
+            }
         </div>
-        }
-        }
-    </div>
-    <div class="container-card">
-        <p>Concluído</p>
-        @for (item of jobs(); track item.id) {
-        @if (item.status === finish) {
-        <div class="card" (click)="open(modalStatus, item)" [ngStyle]="getStyle(item.idCategory)">
-            <h2 class="nome">Título: {{ item.name }}</h2>
-            <h3>Descrição: {{ item.description }}</h3>
-            <h4>Categoria: {{ getCategoryName(item.idCategory) }} </h4>
+    </section>
+
+    <section class="kanban-column kanban-column--progress" aria-label="Em Progresso">
+        <div class="kanban-column-header">
+            <div class="kanban-column-title">
+                <span class="status-dot status-dot--progress"></span>
+                <span class="status-badge status-badge--progress">Em Progresso</span>
+            </div>
+            <span class="kanban-column-count">{{ getMake().length }}</span>
         </div>
-        }
-        }
-    </div>
+
+        <div class="kanban-column-list">
+            @for (item of getMake(); track item.id) {
+            <div role="button" tabindex="0" class="task-card task-card--progress" (click)="open(modalStatus, item)"
+                (keydown.enter)="open(modalStatus, item)">
+                <h3 class="task-card-title">{{ item.name }}</h3>
+                <p class="task-card-description">{{ item.description }}</p>
+                @if (getTaskFiles(item.id).length > 0) {
+                <ul class="task-files-list" aria-label="Arquivos da tarefa">
+                    @for (arquivo of getTaskFiles(item.id); track arquivo.id) {
+                    <li>
+                        <button type="button" class="task-file-btn" (click)="downloadFile($event, arquivo)"
+                            [title]="'Baixar ' + arquivo.name">
+                            <svg class="icon-xs" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"></path>
+                            </svg>
+                            <span class="task-file-name">{{ arquivo.name }}</span>
+                        </button>
+                    </li>
+                    }
+                </ul>
+                }
+                <div class="task-card-footer task-card-footer--between">
+                    @if (getCategoryName(item.idCategory)) {
+                    <span class="task-category-badge">{{ getCategoryName(item.idCategory) }}</span>
+                    } @else {
+                    <span></span>
+                    }
+                    <button type="button" class="task-edit-btn" (click)="openEdit($event, modalEdit, item)">
+                        Editar
+                    </button>
+                </div>
+            </div>
+            }
+        </div>
+    </section>
+
+    <section class="kanban-column kanban-column--done" aria-label="Concluído">
+        <div class="kanban-column-header">
+            <div class="kanban-column-title">
+                <span class="status-dot status-dot--done"></span>
+                <span class="status-badge status-badge--done">Concluído</span>
+            </div>
+            <span class="kanban-column-count">{{ getFinish().length }}</span>
+        </div>
+
+        <div class="kanban-column-list">
+            @for (item of getFinish(); track item.id) {
+            <div role="button" tabindex="0" class="task-card task-card--done" (click)="open(modalStatus, item)"
+                (keydown.enter)="open(modalStatus, item)">
+                <h3 class="task-card-title">{{ item.name }}</h3>
+                <p class="task-card-description">{{ item.description }}</p>
+                @if (getTaskFiles(item.id).length > 0) {
+                <ul class="task-files-list" aria-label="Arquivos da tarefa">
+                    @for (arquivo of getTaskFiles(item.id); track arquivo.id) {
+                    <li>
+                        <button type="button" class="task-file-btn" (click)="downloadFile($event, arquivo)"
+                            [title]="'Baixar ' + arquivo.name">
+                            <svg class="icon-xs" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"></path>
+                            </svg>
+                            <span class="task-file-name">{{ arquivo.name }}</span>
+                        </button>
+                    </li>
+                    }
+                </ul>
+                }
+                @if (getCategoryName(item.idCategory)) {
+                <div class="task-card-footer">
+                    <span class="task-category-badge">{{ getCategoryName(item.idCategory) }}</span>
+                </div>
+                }
+            </div>
+            }
+        </div>
+    </section>
 </div>
 
 
-<app-modal #modal titulo="Nova Tarefa" style="color: gray;">
+<app-modal #modal titulo="Nova Tarefa">
     <form [formGroup]="form">
-        <div class=" input-group">
-            <label for="name">Título</label>
-            <input type="text" name="name" formControlName="name">
+        <div class="form-field">
+            <label class="form-label" for="new-task-name">Título</label>
+            <input id="new-task-name" class="form-input" type="text" name="name" placeholder="Título da tarefa"
+                formControlName="name">
         </div>
 
         @if (form.get('name')?.invalid && form.get('name')?.touched) {
-        <div class="required-value">Nome é obrigatório.</div>
+        <div class="form-error">Nome é obrigatório.</div>
         }
 
-        <div class="container-combo">
-            <label>Selecione uma cor:</label>
-
-            <select (change)="onChange($any($event.target).value)">
-
+        <div class="form-field">
+            <label class="form-label" for="new-task-category">Categoria</label>
+            <select id="new-task-category" class="form-select" (change)="onChange($any($event.target).value)">
                 @for (item of categorys(); track item.name) {
                 <option [value]="item.id">
                     {{ item.name }}
                 </option>
                 }
-
             </select>
-
         </div>
 
-        <div class="input-group">
-            <label for="description">Descrição</label>
-            <textarea rows="3" name="description" formControlName="description"
-                placeholder="Descrição da tarefa"></textarea>
+        <div class="form-field">
+            <label class="form-label" for="new-task-description">Descrição</label>
+            <textarea id="new-task-description" class="form-textarea" rows="4" name="description"
+                formControlName="description" placeholder="Descrição da tarefa"></textarea>
         </div>
 
         @if (form.get('description')?.invalid && form.get('description')?.touched) {
-        <div class="required-value">Descrição é obrigatório.</div>
+        <div class="form-error">Descrição é obrigatório.</div>
         }
 
-        <div class="container-modal">
-            <button class="cancel-button" (click)="modal.fechar()">Cancelar</button>
-            <button class="login-button" (click)="salvar(modal)">Criar</button>
+        <div class="form-field">
+            <label class="form-label" for="task-files-input">Anexar arquivos</label>
+            <input id="task-files-input" class="form-input file-input" type="file" multiple
+                [accept]="acceptedExtensions" (change)="onFilesSelected($event)">
+        </div>
+
+        @if (selectedFiles().length > 0) {
+        <ul class="selected-files-list" aria-label="Arquivos selecionados">
+            @for (item of selectedFiles(); track item.file.name + '-' + item.file.size; let i = $index) {
+            <li class="selected-file-item">
+                <div class="selected-file-info">
+                    <div class="selected-file-header">
+                        <span class="selected-file-name">{{ item.file.name }}</span>
+                        <span class="selected-file-type">{{ item.typeLabel }} ({{ item.extension }})</span>
+                    </div>
+                    <span class="selected-file-size">{{ formatFileSize(item.file.size) }}</span>
+                </div>
+                <button type="button" class="remove-file-btn" (click)="removeFile(i)"
+                    [attr.aria-label]="'Remover ' + item.file.name" title="Remover arquivo">
+                    &times;
+                </button>
+            </li>
+            }
+        </ul>
+        }
+
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" (click)="modal.fechar()">Cancelar</button>
+            <button type="button" class="btn-primary" (click)="salvar(modal)">Criar</button>
         </div>
     </form>
 </app-modal>
 
-<app-modal #modalStatus titulo="Status Tarefa" style="color: gray;">
+<app-modal #modalStatus titulo="Status Tarefa">
     <form [formGroup]="form">
-        <div class=" status-container">
-            <label for="status-select">Status:</label>
-            <select id="status-select" class="combo-status">
+        <div class="form-field">
+            <label class="form-label" for="status-select">Status:</label>
+            <select id="status-select" class="form-select">
                 <option value="0">A fazer</option>
                 <option value="1">Em Progresso</option>
                 <option value="2">Concluído</option>
             </select>
         </div>
-        <div class="input-group">
-            <label for="description">Descrição</label>
-            <textarea rows="3" name="description" formControlName="description"
+        <div class="form-field">
+            <label class="form-label" for="edit-task-description">Descrição</label>
+            <textarea id="edit-task-description" class="form-textarea" rows="4" name="description"
+                formControlName="description" placeholder="Descrição da tarefa"></textarea>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" (click)="modalStatus.fechar()">Cancelar</button>
+            <button type="button" class="btn-primary" (click)="update(modalStatus)">Atualizar</button>
+        </div>
+    </form>
+</app-modal>
+
+<app-modal #modalEdit titulo="Editar Tarefa">
+    <form [formGroup]="editForm">
+        <div class="form-field">
+            <label class="form-label" for="edit-task-name">Título</label>
+            <input id="edit-task-name" class="form-input" type="text" formControlName="name"
+                placeholder="Título da tarefa">
+        </div>
+        @if (editForm.get('name')?.invalid && editForm.get('name')?.touched) {
+        <div class="form-error">Título é obrigatório.</div>
+        }
+
+        <div class="form-field">
+            <label class="form-label" for="edit-task-category">Categoria</label>
+            <select id="edit-task-category" class="form-select" formControlName="idCategory">
+                @for (item of categorys(); track item.id) {
+                <option [ngValue]="item.id">{{ item.name }}</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-field">
+            <label class="form-label" for="edit-task-status">Status</label>
+            <select id="edit-task-status" class="form-select" formControlName="status">
+                <option [ngValue]="0">A fazer</option>
+                <option [ngValue]="1">Em Progresso</option>
+                <option [ngValue]="2">Concluído</option>
+            </select>
+        </div>
+
+        <div class="form-field">
+            <label class="form-label" for="edit-task-desc">Descrição</label>
+            <textarea id="edit-task-desc" class="form-textarea" rows="4" formControlName="description"
                 placeholder="Descrição da tarefa"></textarea>
         </div>
-        <div class="container-modal">
-            <button class="cancel-button" (click)="modalStatus.fechar()">Cancelar</button>
-            <button class="login-button" (click)="update(modalStatus)">Atualizar</button>
+        @if (editForm.get('description')?.invalid && editForm.get('description')?.touched) {
+        <div class="form-error">Descrição é obrigatória.</div>
+        }
+
+        @if (editingTaskId() !== null && getTaskFiles(editingTaskId()!).length > 0) {
+        <div class="form-field">
+            <span class="form-label">Arquivos atuais (substituir)</span>
+            <ul class="selected-files-list" aria-label="Arquivos atuais da tarefa">
+                @for (arquivo of getTaskFiles(editingTaskId()!); track arquivo.id) {
+                <li class="selected-file-item">
+                    <div class="selected-file-info">
+                        <span class="selected-file-name">{{ arquivo.name }}</span>
+                        @if (pendingFileReplacements()[arquivo.id]; as replacement) {
+                        <span class="replacement-badge">Novo: {{ replacement.name }}</span>
+                        }
+                    </div>
+                    <div class="file-edit-actions">
+                        <label class="replace-file-label">
+                            Substituir
+                            <input type="file" class="sr-only-input" [accept]="acceptedExtensions"
+                                (change)="onReplaceFileSelected($event, arquivo.id)">
+                        </label>
+                        @if (pendingFileReplacements()[arquivo.id]) {
+                        <button type="button" class="remove-file-btn" (click)="clearReplacement(arquivo.id)"
+                            aria-label="Cancelar substituição" title="Cancelar substituição">
+                            &times;
+                        </button>
+                        }
+                    </div>
+                </li>
+                }
+            </ul>
+        </div>
+        }
+
+        <div class="form-field">
+            <label class="form-label" for="edit-task-new-files">Adicionar novos arquivos</label>
+            <input id="edit-task-new-files" class="form-input file-input" type="file" multiple
+                [accept]="acceptedExtensions" (change)="onEditNewFilesSelected($event)">
+        </div>
+
+        @if (editNewFiles().length > 0) {
+        <ul class="selected-files-list" aria-label="Novos arquivos selecionados">
+            @for (item of editNewFiles(); track item.file.name + '-' + item.file.size; let i = $index) {
+            <li class="selected-file-item">
+                <div class="selected-file-info">
+                    <div class="selected-file-header">
+                        <span class="selected-file-name">{{ item.file.name }}</span>
+                        <span class="selected-file-type">{{ item.typeLabel }} ({{ item.extension }})</span>
+                    </div>
+                    <span class="selected-file-size">{{ formatFileSize(item.file.size) }}</span>
+                </div>
+                <button type="button" class="remove-file-btn" (click)="removeEditNewFile(i)"
+                    [attr.aria-label]="'Remover ' + item.file.name" title="Remover arquivo">
+                    &times;
+                </button>
+            </li>
+            }
+        </ul>
+        }
+
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" (click)="modalEdit.fechar()">Cancelar</button>
+            <button type="button" class="btn-primary" (click)="saveEdit(modalEdit)">Salvar</button>
         </div>
     </form>
 </app-modal>

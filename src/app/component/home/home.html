@@ -18,7 +18,7 @@
                 <span matListItemTitle>Categorias</span>
             </a>
             <a class="item" mat-list-item routerLinkActive="active-link" routerLink="/dashboard"
-                (click)="onNavItemClick()">
+                (click)="onProjectsNavClick()">
                 <span matListItemTitle>Projetos</span>
             </a>
             <a class="exit" mat-list-item (click)="handleClick()">
@@ -29,13 +29,16 @@
 
     <mat-sidenav-content>
         <mat-toolbar class="top-toolbar">
-            @if (!isSidenavOpen()) {
-            <button mat-icon-button type="button" (click)="toggleSidenav()"
-                aria-label="Expandir menu lateral"
-                title="Expandir menu lateral">
-                <mat-icon>menu</mat-icon>
-            </button>
-            }
+            <div class="top-toolbar-left">
+                @if (!isSidenavOpen()) {
+                <button mat-icon-button type="button" class="menu-toggle-btn" (click)="toggleSidenav()"
+                    aria-label="Expandir menu lateral"
+                    title="Expandir menu lateral">
+                    <mat-icon>menu</mat-icon>
+                </button>
+                }
+                <span class="app-brand">Organize Project</span>
+            </div>
         </mat-toolbar>
         <div class="main-content">
             <router-outlet></router-outlet>

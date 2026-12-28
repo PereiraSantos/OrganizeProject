@@ -10,6 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 
 import { Router, RouterModule } from '@angular/router';
 import { SessionService } from '../../services/session.service';
+import { DashboardNavigationService } from '../../services/dashboard-navigation.service';
 
 @Component({
     selector: 'app-home',
@@ -30,6 +31,7 @@ export class Home {
     private readonly router = inject(Router);
     private readonly session = inject(SessionService);
     private readonly breakpointObserver = inject(BreakpointObserver);
+    private readonly dashboardNavigation = inject(DashboardNavigationService);
 
     readonly isSmallScreen = signal(false);
     readonly isSidenavOpen = signal(true);
@@ -59,6 +61,11 @@ export class Home {
         if (this.isSmallScreen()) {
             this.isSidenavOpen.set(false);
         }
+    }
+
+    onProjectsNavClick(): void {
+        this.dashboardNavigation.notifyShowProjects();
+        this.onNavItemClick();
     }
 
     handleClick(): void {
